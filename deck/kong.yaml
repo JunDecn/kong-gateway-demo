@@ -1,0 +1,36 @@
+_format_version: "3.0"
+
+services:
+  - name: httpbin-service
+    url: https://httpbin.org
+    protocol: https
+    port: 443
+    routes:
+      - name: httpbin-route
+        paths:
+          - /httpbin
+        strip_path: true
+
+  - name: simple-api
+    url: http://simple-api:5000
+    protocol: http
+    port: 5000
+    routes:
+      - name: simple-api-route
+        paths:
+          - /simple
+        strip_path: true
+
+consumers:
+  - username: admin-user
+    custom_id: admin-001
+    acls:
+      - group: admin
+
+plugins:
+  - name: prometheus
+    config:
+      status_code_metrics: true
+      latency_metrics: true
+      bandwidth_metrics: true
+      upstream_health_metrics: true
